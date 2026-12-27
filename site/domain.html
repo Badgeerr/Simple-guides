@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Free domain and https</title>
+<meta name="claude:search" content="A step-by-step guide to giving a web server a free DuckDNS name and a free https certificate with Certbot and nginx. Yellow page with a shop receipt.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Sometype+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffd21f,#3a2e00);--bg:light-dark(#fff,#17150e);--ink:light-dark(#17150e,#f6f1de);--soft:light-dark(#fff3b8,#262110);--red:light-dark(#c4210f,#ff8570);--line:light-dark(#17150e,#6d6340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,36px);line-height:1.1;margin:0 0 20px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}p{margin:0 0 14px;max-width:65ch}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+code,pre{font-family:"Sometype Mono",ui-monospace,monospace;font-size:15px}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.nav{background:light-dark(#17150e,#000);color:#fff}.nav .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.nav.band{padding-block:6px}.nav a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:16px}.nav b{font-size:19px;margin-right:auto}.nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#ffd21f}@media(max-width:600px){.nav b{width:100%;padding-top:8px}.nav .in{gap:0 20px}}</style>
+<nav class="band nav"><div class="in"><b>Simple Guides</b><a href="index.html">Free server</a><a href="domain.html" aria-current=page>Free domain</a><a href="big-server.html">Bigger server</a></div></nav>
+<style>
+.top{background:var(--sun)}.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,72px);align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;background:light-dark(#17150e,#ffd21f);color:light-dark(#fff,#17150e);font-weight:700;text-decoration:none;border-radius:4px;margin:6px 0 14px}
+.small{font-size:15px}
+.slip{background:#fffef8;color:#17150e;padding:30px 24px 38px;font:15px/1.5 "Sometype Mono",ui-monospace,monospace;transform:rotate(1.6deg);filter:drop-shadow(8px 10px 0 rgb(0 0 0/.18));clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.slip b{display:block;text-align:center;font-size:18px;margin-bottom:12px}
+.slip div{display:flex;justify-content:space-between;gap:14px;padding:4px 0}.slip span:last-child{text-align:right;flex:none}
+.slip .tot{border-block:2px dashed #17150e;margin:10px 0;padding:10px 0;font-weight:700;font-size:22px}
+.slip .no{color:#b51d0c}
+@media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}.slip{max-width:400px}}
+</style>
+<style>
+.steps{background:var(--sun)}.steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);padding:22px 0;border-top:2px solid var(--line)}
+.steps li::before{content:counter(s);font-size:34px;font-weight:700;line-height:1}
+.steps li p:last-child{margin:0}pre{background:#17150e;color:#fff8dc;padding:14px 16px;margin:6px 0 10px;overflow-x:auto;border-radius:4px}
+.copy{font:700 15px "Familjen Grotesk",system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;background:none;color:inherit;border-radius:4px;cursor:pointer}
+</style>
+<style>.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px)}@media(max-width:640px){.know{grid-template-columns:minmax(0,1fr)}}</style>
+<header class="band top"><div class="in"><div><h1>Give your server a free name and https</h1><p>Turn a bare IP address into something like <code>yourname.duckdns.org</code>, with the lock in the browser. It continues from <a href="index.html">the free server guide</a>.</p><p class="small">Tested on 27 December 2026 with Ubuntu 26.04 and nginx.</p></div><div class="slip"><b>Name and lock</b><div class=""><span>DuckDNS name</span><span>$0.00</span></div><div class=""><span>https certificate</span><span>$0.00</span></div><div class="tot"><span>Total</span><span>$0.00</span></div><div class="no"><span>A name you own</span><span>no</span></div><div class="no"><span>Looks professional</span><span>not very</span></div></div></div></header>
+<section class="band steps"><div class="in"><h2>Get the name</h2><ol><li><div><h3>Sign in to DuckDNS</h3><p>Go to <a href="https://www.duckdns.org">duckdns.org</a> and sign in with one of the accounts it offers. Type a name and click add domain.</p></div></li>
+<li><div><h3>Replace the IP address</h3><p>DuckDNS fills in the address of the device you're using, not your server's. Replace it with your server's public IP and click update. This caught us out.</p></div></li>
+<li><div><h3>Test it with http</h3><p>Wait a few minutes, then open <code>http://yourname.duckdns.org</code>. Type the http part, because browsers often try https by themselves and that isn't ready yet.</p></div></li>
+</ol></div></section>
+<section class="band steps"><div class="in"><h2>Add https</h2><ol><li><div><h3>Open port 443 on the server</h3><p>List the rules and find the REJECT line. The new rule must go above it.</p><button class="copy" type="button">Copy</button>
+<pre>sudo iptables -L INPUT -n --line-numbers</pre><p>If REJECT is on line 5 or lower down, this works:</p><button class="copy" type="button">Copy</button>
+<pre>sudo iptables -I INPUT 5 -p tcp --dport 443 -m state --state NEW -j ACCEPT
+sudo netfilter-persistent save</pre></div></li>
+<li><div><h3>Open port 443 at Oracle</h3><p>In your subnet's Default Security List, add an ingress rule: source <code>0.0.0.0/0</code>, protocol TCP, destination port <code>443</code>. Keep the port 80 rule too.</p></div></li>
+<li><div><h3>Get the certificate</h3><p>Put your own name in the second command:</p><button class="copy" type="button">Copy</button>
+<pre>sudo apt install -y certbot python3-certbot-nginx
+sudo certbot --nginx -d yourname.duckdns.org</pre><p>The email address is optional. You do need to accept the terms.</p></div></li>
+<li><div><h3>Check that it renews</h3><p>The certificate lasts about 90 days and Certbot renews it for you. Leave port 80 open, because renewal uses it. This does a practice run:</p><button class="copy" type="button">Copy</button>
+<pre>sudo certbot renew --dry-run</pre></div></li>
+</ol></div></section>
+<section class="band"><div class="in"><h2>If https doesn't open</h2><div class="know"><div><h3>The certificate worked, but the page won't load</h3><p>One of the two firewalls is still closed. For us, the port 443 rule was missing on the server.</p></div><div><h3>You're building something serious</h3><p>Buy your own domain, often around 10 euros a year. A DuckDNS name is fine for testing, but it isn't yours to keep.</p></div></div></div></section>
+<footer class="band"><div class="in"><h2>Check it yourself</h2><p><a href="https://www.duckdns.org">DuckDNS</a><br><a href="https://certbot.eff.org">Certbot</a><br><a href="https://letsencrypt.org">Let's Encrypt</a></p><p class="small">Independent guide. No sign-up, no email needed.</p></div></footer>
+<script>{document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(b.nextElementSibling);b.textContent=document.execCommand('copy')?'Copied':'Text selected, copy it'}setTimeout(()=>b.textContent='Copy',2000)}))}</script>
+</body></html>
