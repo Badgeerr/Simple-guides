@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Simple Guides</title>
+<meta name="claude:search" content="Home page of Simple Guides: free step-by-step guides that test free tech offers and show the catch, covering free servers, web hosting and domains. Yellow page with a shop receipt.">
+<meta name="description" content="Home page of Simple Guides: free step-by-step guides that test free tech offers and show the catch, covering free servers, web hosting and domains. Yellow page with a shop receipt.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Sometype+Mono:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--sun:light-dark(#ffd21f,#3a2e00);--bg:light-dark(#fff,#17150e);--ink:light-dark(#17150e,#f6f1de);--soft:light-dark(#fff3b8,#262110);--red:light-dark(#c4210f,#ff8570);--line:light-dark(#17150e,#6d6340)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Familjen Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(36px,5vw,68px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;margin:0 0 18px;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,36px);line-height:1.1;margin:0 0 20px;text-wrap:balance}
+h3{font-size:20px;line-height:1.25;margin:0 0 6px}p{margin:0 0 14px;max-width:65ch}
+a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+code,pre{font-family:"Sometype Mono",ui-monospace,monospace;font-size:15px}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>.nav{background:light-dark(#17150e,#000);color:#fff}.nav .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.nav.band{padding-block:6px}.nav a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:16px}.nav a.logo{font-size:19px;font-weight:700;margin-right:auto}.nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#ffd21f}.parts{background:var(--soft)}.parts.band{padding-block:6px}.parts .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;font-size:16px}.parts a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.parts a[aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px}@media(max-width:600px){.nav a.logo{width:100%;min-height:36px;padding-top:6px}.nav .in,.parts .in{gap:0 18px}}</style>
+<nav class="band nav" aria-label="Guides"><div class="in"><a class="logo" href="index.html">Simple Guides</a><a href="index.html" aria-current=true>Home</a><a href="oracle.html">Free server</a><a href="hosting.html">Hosting and domains</a></div></nav>
+<style>
+.top{background:var(--sun)}.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,72px);align-items:center}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;background:light-dark(#17150e,#ffd21f);color:light-dark(#fff,#17150e);font-weight:700;text-decoration:none;border-radius:4px;margin:6px 0 14px}
+.small{font-size:15px}
+.slip{background:#fffef8;color:#17150e;padding:30px 24px 38px;font:15px/1.5 "Sometype Mono",ui-monospace,monospace;transform:rotate(1.6deg);filter:drop-shadow(8px 10px 0 rgb(0 0 0/.18));clip-path:polygon(0 0,100% 0,100% calc(100% - 10px),95% 100%,90% calc(100% - 10px),85% 100%,80% calc(100% - 10px),75% 100%,70% calc(100% - 10px),65% 100%,60% calc(100% - 10px),55% 100%,50% calc(100% - 10px),45% 100%,40% calc(100% - 10px),35% 100%,30% calc(100% - 10px),25% 100%,20% calc(100% - 10px),15% 100%,10% calc(100% - 10px),5% 100%,0 calc(100% - 10px))}
+.slip b{display:block;text-align:center;font-size:18px;margin-bottom:12px}
+.slip div{display:flex;justify-content:space-between;gap:14px;padding:4px 0}.slip span:last-child{text-align:right;flex:none}
+.slip .tot{border-block:2px dashed #17150e;margin:10px 0;padding:10px 0;font-weight:700;font-size:22px}
+.slip .no{color:#b51d0c}
+@media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}.slip{max-width:400px}}
+</style>
+<style>
+.steps{background:var(--sun)}.steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);padding:22px 0;border-top:2px solid var(--line)}
+.steps li::before{content:counter(s);font-size:34px;font-weight:700;line-height:1}
+.steps li p:last-child{margin:0}pre{background:#17150e;color:#fff8dc;padding:14px 16px;margin:6px 0 10px;overflow-x:auto;border-radius:4px}
+.copy{font:700 15px "Familjen Grotesk",system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;background:none;color:inherit;border-radius:4px;cursor:pointer}
+</style>
+<style>.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px)}@media(max-width:640px){.know{grid-template-columns:minmax(0,1fr)}}</style>
+<header class="band top"><div class="in"><div><h1>We try the free stuff and show you the catch</h1><p>Step-by-step guides to free servers, websites and domains, including what went wrong for us.</p><a class="btn" href="oracle.html">Start with the free server</a><p class="small">Each guide says what we tested ourselves and what we only checked in the documentation.</p></div><div class="slip"><b>Simple Guides</b><div class=""><span>Full guides</span><span>$0.00</span></div><div class=""><span>Short videos</span><span>$0.00</span></div><div class="tot"><span>Total</span><span>$0.00</span></div><div class="no"><span>Sign-up</span><span>none</span></div><div class="no"><span>Email needed</span><span>none</span></div><div class="no"><span>"Comment to get the link"</span><span>none</span></div></div></div></header>
+<section class="band"><div class="in"><style>.gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,5vw,64px)}.gs ol{list-style:none;margin:0;padding:0}.gs li{border-top:2px solid var(--line)}.gs li a{display:block;padding:16px 0;text-decoration:none}.gs li b{font-size:20px;text-decoration:underline;text-underline-offset:4px}.gs li span{display:block}@media(max-width:700px){.gs{grid-template-columns:minmax(0,1fr)}}</style><div class="gs"><div><h2>Your own free server</h2><ol><li><a href="oracle.html"><b>Get the server</b><span>Three free servers from Oracle, and everything that went wrong for us.</span></a></li><li><a href="domain.html"><b>Free name and https</b><span>A free DuckDNS name, and the lock in the browser.</span></a></li><li><a href="big-server.html"><b>The bigger server</b><span>What to try when Oracle says "Out of capacity".</span></a></li></ol></div><div><h2>Hosting and domains</h2><ol><li><a href="hosting.html"><b>Free hosting compared</b><span>Oracle, GitHub Pages and Cloudflare Pages side by side.</span></a></li><li><a href="real-domain.html"><b>Buying a real domain</b><span>Why a $1.96 name can cost more than an $11 one.</span></a></li></ol></div></div></div></section>
+<footer class="band"><div class="in"><p>Short video versions: <a href="https://www.tiktok.com/@simpleguideshq">@simpleguideshq on TikTok</a></p><p class="small">Independent guide. No sign-up, no email needed. Last updated 27 December 2026.</p></div></footer>
+<script>{document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(b.nextElementSibling);b.textContent=document.execCommand('copy')?'Copied':'Text selected, copy it'}setTimeout(()=>b.textContent='Copy',2000)}))}</script>
+</body></html>
