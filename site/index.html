@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Oracle free servers guide</title>
-<meta name="claude:search" content="A free guide to Oracle Cloud's Always Free servers: what you get, the catches, who it suits and how to set one up step by step. Yellow page with a large shop receipt that lists the free allowance and the small print, a short video and photos of the problems we hit. Also: Oracle free tier tutorial, free VPS guide.">
+<title>Simple Guides</title>
+<meta name="claude:search" content="Home page of Simple Guides: free step-by-step guides that test free tech offers and show the catch, covering free servers, web hosting and domains. Yellow page with a shop receipt.">
+<meta name="description" content="Home page of Simple Guides: free step-by-step guides that test free tech offers and show the catch, covering free servers, web hosting and domains. Yellow page with a shop receipt.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=Sometype+Mono:wght@400;700&display=swap">
 <style>
@@ -17,8 +18,8 @@ a{color:inherit;text-underline-offset:3px}a:focus-visible,button:focus-visible{o
 code,pre{font-family:"Sometype Mono",ui-monospace,monospace;font-size:15px}code{overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
-<style>.nav{background:light-dark(#17150e,#000);color:#fff}.nav .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.nav.band{padding-block:6px}.nav a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:16px}.nav b{font-size:19px;margin-right:auto}.nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#ffd21f}@media(max-width:600px){.nav b{width:100%;padding-top:8px}.nav .in{gap:0 20px}}</style>
-<nav class="band nav"><div class="in"><b>Simple Guides</b><a href="index.html" aria-current=page>Free server</a><a href="domain.html">Free domain</a><a href="big-server.html">Bigger server</a></div></nav>
+<style>.nav{background:light-dark(#17150e,#000);color:#fff}.nav .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center}.nav.band{padding-block:6px}.nav a{color:#fff;text-decoration:none;min-height:44px;display:inline-flex;align-items:center;font-size:16px}.nav a.logo{font-size:19px;font-weight:700;margin-right:auto}.nav a[aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-decoration-color:#ffd21f}.parts{background:var(--soft)}.parts.band{padding-block:6px}.parts .in{display:flex;flex-wrap:wrap;gap:0 24px;align-items:center;font-size:16px}.parts a{min-height:44px;display:inline-flex;align-items:center;text-decoration:none}.parts a[aria-current]{font-weight:700;text-decoration:underline;text-decoration-thickness:3px}@media(max-width:600px){.nav a.logo{width:100%;min-height:36px;padding-top:6px}.nav .in,.parts .in{gap:0 18px}}</style>
+<nav class="band nav" aria-label="Guides"><div class="in"><a class="logo" href="index.html">Simple Guides</a><a href="index.html" aria-current=true>Home</a><a href="oracle.html">Free server</a><a href="hosting.html">Hosting and domains</a></div></nav>
 <style>
 .top{background:var(--sun)}.top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(28px,5vw,72px);align-items:center}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:10px 22px;background:light-dark(#17150e,#ffd21f);color:light-dark(#fff,#17150e);font-weight:700;text-decoration:none;border-radius:4px;margin:6px 0 14px}
@@ -30,59 +31,6 @@ code,pre{font-family:"Sometype Mono",ui-monospace,monospace;font-size:15px}code{
 .slip .no{color:#b51d0c}
 @media(max-width:760px){.top .in{grid-template-columns:minmax(0,1fr)}.slip{max-width:400px}}
 </style>
-<header class="band top"><div class="in"><div>
-<h1>Oracle's free servers are real. So is the small print.</h1>
-<p>Good for learning, hobby projects and small bots. Not something to run paying clients on.</p>
-<a class="btn" href="https://signup.cloud.oracle.com/">Sign up at Oracle</a>
-<p class="small">Goes straight to Oracle, not an affiliate link. Read <a href="#before">what to know first</a>: some sign-up choices matter later.</p>
-<p class="small">Limits checked against Oracle's documentation on 27 December 2026.</p>
-</div>
-<div class="slip"><b>Always Free, per month</b>
-<div><span>Arm server, 2 CPUs, 12 GB</span><span>$0.00</span></div>
-<div><span>2 small servers, 1 GB each</span><span>$0.00</span></div>
-<div><span>200 GB disk, shared</span><span>$0.00</span></div>
-<div><span>2 databases, 20 GB each</span><span>$0.00</span></div>
-<div><span>10 TB outbound traffic</span><span>$0.00</span></div>
-<div class="tot"><span>Total</span><span>$0.00</span></div>
-<div class="no"><span>Uptime guarantee</span><span>none</span></div>
-<div class="no"><span>Oracle support</span><span>none</span></div>
-<div class="no"><span>Promise it stays this size</span><span>none</span></div>
-</div></div></header>
-<style>.vid{background:light-dark(#17150e,#000);color:#fff}.vid .in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}.vid video{width:100%;aspect-ratio:9/16;background:#ffd21f;display:block}@media(max-width:640px){.vid .in{grid-template-columns:minmax(0,1fr)}.vid video{max-width:300px}.vid .t{order:-1}}</style>
-<section class="band vid"><div class="in"><video controls playsinline preload="metadata" poster="poster.jpg" src="video.mp4"></video><div class="t"><h2>The whole story in 42 seconds</h2><p>What you get, what went wrong for us, and who it suits. The voice is AI-generated. All the key points are on screen, so it works with the sound off too.</p><p><a href="https://www.tiktok.com/@simpleguideshq">More on TikTok</a></p></div></div></section>
-
-<style>
-.catch{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px)}
-.bars{margin:0 0 36px;max-width:760px}.bars div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;margin:8px 0}
-.bars i{display:block;font-style:normal;font-weight:700;padding:9px 12px;background:var(--soft);color:var(--ink)}.bars .now{background:light-dark(#c4210f,#a02a1a);color:#fff;width:50%}
-@media(max-width:640px){.catch{grid-template-columns:minmax(0,1fr)}.bars div{grid-template-columns:82px minmax(0,1fr)}.bars i{font-size:15px;padding:9px 8px}}
-</style>
-<section class="band"><div class="in">
-<h2>The free server was cut in half in June 2026</h2>
-<div class="bars"><div><span>Before</span><i>4 CPUs, 24 GB</i></div><div><span>Now</span><i class="now">2 CPUs, 12 GB</i></div></div>
-<div class="catch">
-<div><h3>You may not get the big server</h3><p>Free Arm servers often show "out of host capacity". Oracle's advice is to try another availability domain, wait and retry, or upgrade. In our test on 27 December 2026, all three Frankfurt domains were full, so we used a small server.</p></div>
-<div><h3>Quiet servers can be taken back</h3><p>Oracle may reclaim a free server if, over 7 days, CPU, network and (on the Arm server) memory use all stay under 20%.</p></div>
-<div><h3>The two small servers are tiny</h3><p>Each has an eighth of a CPU and 1 GB of memory. Fine for a simple site or a light bot, not for a busy shop.</p></div>
-<div><h3>AI models will be slow</h3><p>There is no graphics card. Small models can load in 12 GB, but expect to wait. A gaming laptop will do far better.</p></div>
-</div></div></section>
-
-<style>.fit{background:var(--soft)}.fit .in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,64px)}.fit ul{margin:0;padding:0;list-style:none}.fit li{padding:12px 0;border-top:1px solid var(--line)}@media(max-width:640px){.fit .in{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="band fit"><div class="in">
-<div><h2>Use it for</h2><ul><li>Learning Linux and servers</li><li>A personal site or test site</li><li>A small bot or scheduled script</li><li>Trying an idea before paying for hosting</li></ul></div>
-<div><h2>Pay for hosting instead if</h2><ul><li>A client is paying you for the site</li><li>Downtime would cost you money</li><li>You can't rebuild it from a backup</li><li>You need someone to call when it breaks</li></ul></div>
-</div></section>
-
-<style>.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:28px 40px}</style>
-<section class="band" id="before"><div class="in">
-<h2>Four things to know before you sign up</h2>
-<div class="know">
-<div><h3>Choose the home region carefully</h3><p>Free servers can only be created there. Pick one near you, but a busy region can mean a longer wait for the Arm server.</p></div>
-<div><h3>Have a normal bank card ready</h3><p>It's used to check who you are. Virtual, prepaid, single-use and PIN-only debit cards are refused. A temporary hold may appear and usually clears in 3 to 5 days.</p></div>
-<div><h3>One account per person</h3><p>Extra free accounts are prohibited, and accounts left unused for 30 days or more may be treated as abandoned.</p></div>
-<div><h3>You start with a $300 trial</h3><p>It lasts 30 days. If you do nothing afterwards, you keep the Always Free services, but paid resources made with the credit are removed.</p></div>
-</div></div></section>
-
 <style>
 .steps{background:var(--sun)}.steps ol{margin:0;padding:0;list-style:none;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:56px minmax(0,1fr);padding:22px 0;border-top:2px solid var(--line)}
@@ -90,43 +38,9 @@ code,pre{font-family:"Sometype Mono",ui-monospace,monospace;font-size:15px}code{
 .steps li p:last-child{margin:0}pre{background:#17150e;color:#fff8dc;padding:14px 16px;margin:6px 0 10px;overflow-x:auto;border-radius:4px}
 .copy{font:700 15px "Familjen Grotesk",system-ui,sans-serif;min-height:44px;padding:8px 16px;border:2px solid currentColor;background:none;color:inherit;border-radius:4px;cursor:pointer}
 </style>
-<section class="band steps"><div class="in">
-<h2>Set up your first free server</h2>
-<p class="small">Tested on 27 December 2026 with a new account in Frankfurt and the small AMD server. The Arm server was full, so we couldn't test that one.</p>
-<ol>
-<li><div><h3>Create the account</h3><p>Go to <a href="https://signup.cloud.oracle.com/">signup.cloud.oracle.com</a>, confirm your email, then choose your home region and add your card.</p></div></li>
-<li><div><h3>Start a new server</h3><p>In the Oracle console, open the menu, then Compute, then Instances, and choose Create instance.</p></div></li>
-<li><div><h3>Change the server type, because the default is a paid one</h3><p>Oracle had <code>VM.Standard.E5.Flex</code> selected for us, which uses up trial credit. Click Change shape, then Ampere, and pick <code>VM.Standard.A1.Flex</code>. Avoid A2, which isn't free.</p><p>If you see "Out of capacity", try each availability domain. If all are full, look under Specialty and previous generation for <code>VM.Standard.E2.1.Micro</code>. Check for the "Always Free-eligible" label either way.</p></div></li>
-<li><div><h3>Then choose Ubuntu</h3><p>Pick the server type first, then click Change image and take the newest full Ubuntu, not Minimal. Leave the advanced, security and storage options as they are.</p></div></li>
-<li><div><h3>Create the network and save your keys</h3><p>Choose a new network and a new public subnet. Let Oracle generate a key pair and download the private key now, because you can't get it later. Keep it private and backed up. Then click Create.</p></div></li>
-<li><div><h3>Give it a public address</h3><p>The public IPv4 switch wouldn't turn on for us during setup. If that happens, create the server anyway. Once it's running, open its Networking tab, click the name of the network card (VNIC), and edit the IPv4 address row. Choose Ephemeral public IP and update.</p></div></li>
-<li><div><h3>Connect</h3><p>Use your own key file name and the server's public address. On Windows, run it in PowerShell. If it says <code>ssh</code> is not recognized, install <a href="https://git-scm.com/download/win">Git for Windows</a> and use Git Bash instead.</p>
-<button class="copy" type="button">Copy</button>
-<pre>ssh -i ~/Desktop/my-key.key ubuntu@YOUR_SERVER_IP</pre><p>Once you're in, update it:</p>
-<button class="copy" type="button">Copy</button>
-<pre>sudo apt update && sudo apt upgrade -y</pre></div></li>
-<li><div><h3>Put a web page online</h3><p>Install a web server, then list the firewall rules:</p>
-<button class="copy" type="button">Copy</button>
-<pre>sudo apt install -y nginx
-sudo iptables -L INPUT -n --line-numbers</pre><p>Find the line that says REJECT. Your new rule must go above it, or visitors stay blocked with no obvious error. Ours was on line 5. If yours differs, change the 5:</p>
-<button class="copy" type="button">Copy</button>
-<pre>sudo iptables -I INPUT 5 -p tcp --dport 80 -m state --state NEW -j ACCEPT
-sudo netfilter-persistent save</pre><p>Oracle has a second firewall. Open your subnet's Default Security List and add an ingress rule: source <code>0.0.0.0/0</code>, protocol TCP, destination port <code>80</code>. Then visit <code>http://YOUR_SERVER_IP</code>, with http and not https. Next, <a href="domain.html">give it a proper name and https</a>.</p></div></li>
-<li><div><h3>Protect yourself</h3><p>Keep a copy of your work somewhere other than Oracle. If you ever upgrade to a paid account, set a budget alert first. It warns you, but it doesn't stop spending.</p></div></li>
-</ol></div></section>
-
-<style>.prob article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:16px clamp(24px,4vw,56px);padding:28px 0;border-top:2px solid var(--line);align-items:start}.prob p:last-child{margin:0}.prob img{width:100%;height:auto;display:block}.prob figure{margin:0 0 14px}.prob figcaption{font-size:15px;margin-top:6px}@media(max-width:700px){.prob article{grid-template-columns:minmax(0,1fr)}}</style>
-<section class="band prob" id="problems"><div class="in"><h2>What went wrong for us, and the fix</h2>
-<article><div><h3>A paid server was already selected</h3><p>We nearly created an E5, which spends trial credit. Click Change shape and look for "Always Free-eligible" every time.</p></div><figure><img src="shape.jpg" width="1100" height="469" alt="Oracle's form with the paid shape VM.Standard.E5.Flex selected"><figcaption>This is how the form opened for us.</figcaption></figure></article>
-<article><div><h3>"Out of capacity" in all three domains</h3></div><p>Frankfurt had no free Arm servers on the day. We took the small AMD one instead, and it worked first time. See <a href="big-server.html">how to try for the bigger one</a>.</p></article>
-<article><div><h3>The public IPv4 switch wouldn't turn on</h3></div><p>Even with a new public subnet selected, the form refused. We created the server without it and added an ephemeral public IP afterwards, as in step 6.</p></article>
-<article><div><h3>Windows didn't know the ssh command</h3><p>An old Windows 10 laptop had no ssh installed. Git for Windows includes it, so we used Git Bash.</p></div><figure><img src="ssh.jpg" width="1100" height="46" alt="PowerShell error: the term ssh is not recognized"><figcaption>If you see this, your typing may be fine.</figcaption></figure></article>
-<article><div><h3>The web page was unreachable</h3><p>The web server worked, but we had added the port 80 rule at line 6, below REJECT. The firewall reads from the top, so it blocked everyone first. Moving the rule to line 5 fixed it.</p></div><div><figure><img src="bad.jpg" width="1100" height="181" alt="Firewall list with REJECT on line 5 and port 80 on line 6"><figcaption>Blocked: port 80 is below REJECT.</figcaption></figure><figure><img src="good.jpg" width="1100" height="179" alt="Firewall list with port 80 on line 5 and REJECT on line 6"><figcaption>Working: port 80 is above REJECT.</figcaption></figure></div></article>
-</div></section>
-<footer class="band"><div class="in">
-<h2>Check it yourself</h2>
-<p><a href="https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm">Oracle's Always Free limits</a><br><a href="https://www.oracle.com/cloud/free/">Oracle's free tier page and sign-up rules</a><br><a href="https://infoq.com/news/2026/07/oracle-cloud-free-tier-limits/">InfoQ on the June 2026 cut</a></p>
-<p>Short video versions: <a href="https://www.tiktok.com/@simpleguideshq">@simpleguideshq on TikTok</a></p><p class="small">Independent guide, not connected to Oracle. No sign-up, no email needed. Last updated 27 December 2026.</p>
-</div></footer>
+<style>.know{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,5vw,64px)}@media(max-width:640px){.know{grid-template-columns:minmax(0,1fr)}}</style>
+<header class="band top"><div class="in"><div><h1>We try the free stuff and show you the catch</h1><p>Step-by-step guides to free servers, websites and domains, including what went wrong for us.</p><a class="btn" href="oracle.html">Start with the free server</a><p class="small">Each guide says what we tested ourselves and what we only checked in the documentation.</p></div><div class="slip"><b>Simple Guides</b><div class=""><span>Full guides</span><span>$0.00</span></div><div class=""><span>Short videos</span><span>$0.00</span></div><div class="tot"><span>Total</span><span>$0.00</span></div><div class="no"><span>Sign-up</span><span>none</span></div><div class="no"><span>Email needed</span><span>none</span></div><div class="no"><span>"Comment to get the link"</span><span>none</span></div></div></div></header>
+<section class="band"><div class="in"><style>.gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,5vw,64px)}.gs ol{list-style:none;margin:0;padding:0}.gs li{border-top:2px solid var(--line)}.gs li a{display:block;padding:16px 0;text-decoration:none}.gs li b{font-size:20px;text-decoration:underline;text-underline-offset:4px}.gs li span{display:block}@media(max-width:700px){.gs{grid-template-columns:minmax(0,1fr)}}</style><div class="gs"><div><h2>Your own free server</h2><ol><li><a href="oracle.html"><b>Get the server</b><span>Three free servers from Oracle, and everything that went wrong for us.</span></a></li><li><a href="domain.html"><b>Free name and https</b><span>A free DuckDNS name, and the lock in the browser.</span></a></li><li><a href="big-server.html"><b>The bigger server</b><span>What to try when Oracle says "Out of capacity".</span></a></li></ol></div><div><h2>Hosting and domains</h2><ol><li><a href="hosting.html"><b>Free hosting compared</b><span>Oracle, GitHub Pages and Cloudflare Pages side by side.</span></a></li><li><a href="real-domain.html"><b>Buying a real domain</b><span>Why a $1.96 name can cost more than an $11 one.</span></a></li></ol></div></div></div></section>
+<footer class="band"><div class="in"><p>Short video versions: <a href="https://www.tiktok.com/@simpleguideshq">@simpleguideshq on TikTok</a></p><p class="small">Independent guide. No sign-up, no email needed. Last updated 27 December 2026.</p></div></footer>
 <script>{document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='Copied'}catch{getSelection().selectAllChildren(b.nextElementSibling);b.textContent=document.execCommand('copy')?'Copied':'Text selected, copy it'}setTimeout(()=>b.textContent='Copy',2000)}))}</script>
 </body></html>
